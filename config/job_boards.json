@@ -1,0 +1,21 @@
+{
+  "himalayas": {
+    "enabled": true,
+    "browse_limit": 20,
+    "browse_pages": 1,
+    "search_queries": ["software engineer", "python", "intern"],
+    "search_pages": 1
+  },
+  "greenhouse_boards": [
+    "discord",
+    "figma",
+    "cloudflare",
+    "gitlab"
+  ],
+  "lever_sites": [
+    "spotify",
+    "palantir",
+    "zoox"
+  ],
+  "max_jobs_per_board": 40
+}

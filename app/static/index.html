@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian | Job Matching and Career Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <a href="#overview" class="brand-mark" data-nav="overview">Meridian<span>.</span></a>
+        <span class="brand-sub">Job matching workspace</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-tab is-active" data-tab="overview" type="button">
+          <span class="nav-num">1</span> Overview
+        </button>
+        <button class="nav-tab" data-tab="discover" type="button">
+          <span class="nav-num">2</span> Discover Jobs
+        </button>
+        <button class="nav-tab" data-tab="profile" type="button">
+          <span class="nav-num">3</span> My Profile
+        </button>
+        <button class="nav-tab" data-tab="assistant" type="button">
+          <span class="nav-num">4</span> Career Assistant
+        </button>
+      </nav>
+
+      <div class="masthead-meta">
+        <div class="status-chip" id="health-chip" title="Backend and index status">
+          <span class="status-dot" id="health-dot"></span>
+          <span id="health-text">Checking index...</span>
+        </div>
+        <a class="btn btn-sm" href="/docs" target="_blank" rel="noopener noreferrer">API Docs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="global-banner" class="banner hidden" role="status" aria-live="polite">
+      <span id="global-banner-text"></span>
+      <button class="btn btn-sm btn-ghost" id="global-banner-close" type="button">Dismiss</button>
+    </div>
+
+    <!-- ================================================================
+         1. OVERVIEW
+         ================================================================ -->
+    <section id="view-overview" class="view-panel is-active" aria-labelledby="overview-heading">
+      <div class="overview-grid">
+        <div class="overview-main">
+          <header class="overview-header">
+            <div class="section-kicker">Resume analysis, hybrid retrieval, and explainable ranking</div>
+            <h1 class="heading-xl" id="overview-heading">
+              Match your experience to active engineering roles with clear evidence.
+            </h1>
+            <p class="lead">
+              Upload a PDF or DOCX resume to extract a structured profile, search real postings with
+              semantic and keyword retrieval, inspect weighted match breakdowns, and explore options with
+              the career assistant.
+            </p>
+          </header>
+
+          <div class="overview-matches">
+            <div class="section-bar">
+              <span class="section-bar-label">Top recommended roles</span>
+              <button class="btn btn-sm" id="overview-go-discover" type="button">Open Discover Jobs</button>
+            </div>
+            <div id="overview-recs-status" class="activity-inline hidden" aria-live="polite"></div>
+            <div id="overview-recs-container">
+              <div class="empty-state">
+                <h3>No candidate profile loaded yet</h3>
+                <p>
+                  Upload your PDF or DOCX resume in the panel on the right, or load an existing candidate ID,
+                  to rank active roles against your skills, projects, and education.
+                </p>
+                <button class="btn btn-primary btn-sm" id="overview-browse-jobs-btn" type="button">
+                  Browse active jobs with search
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-bar">
+              <span class="section-bar-label">How the matching engine works</span>
+            </div>
+            <div class="method-strip">
+              <div class="method-step">
+                <div class="method-step-num">Step 1</div>
+                <h4>Resume extraction</h4>
+                <p>PyMuPDF and python-docx extract text; Groq structures skills, projects, and experience without inventing details.</p>
+              </div>
+              <div class="method-step">
+                <div class="method-step-num">Step 2</div>
+                <h4>Hybrid retrieval</h4>
+                <p>Gemini embeddings and NumPy cosine similarity combine with SQLite FTS5 keyword search across ingested postings.</p>
+              </div>
+              <div class="method-step">
+                <div class="method-step-num">Step 3</div>
+                <h4>Weighted ranking</h4>
+                <p>Scores combine 40% skill match, 20% semantic similarity, 15% experience fit, 10% location fit, and 15% role alignment.</p>
+              </div>
+              <div class="method-step">
+                <div class="method-step-num">Step 4</div>
+                <h4>Grounded explanations</h4>
+                <p>Retrieved resume evidence supports match summaries while user feedback and preferences refine future rankings.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rail-stack">
+          <div class="panel-box">
+            <div class="panel-box-header">
+              <span class="panel-box-title">Resume upload</span>
+              <span class="status-pill-text" id="upload-status-label">Ready</span>
+            </div>
+
+            <div class="dropzone" id="overview-dropzone">
+              <div class="dropzone-title">Drop a PDF or DOCX resume here</div>
+              <div class="dropzone-sub">Maximum file size: 10 MB.</div>
+              <input type="file" id="overview-file-input" class="sr-only" accept=".pdf,.docx" />
+              <button class="btn btn-primary btn-sm" id="overview-choose-file" type="button">
+                Select resume file
+              </button>
+            </div>
+
+            <div id="overview-upload-progress" class="activity-card hidden" aria-live="polite">
+              <div class="activity-row">
+                <span class="activity-dot"></span>
+                <span id="overview-upload-stage">Uploading resume...</span>
+              </div>
+              <div class="progress-track"><div class="progress-indeterminate"></div></div>
+            </div>
+
+            <div id="overview-upload-feedback" class="hidden" style="margin-top: 0.75rem;"></div>
+
+            <form class="candidate-id-lookup" id="candidate-lookup-form">
+              <input
+                type="number"
+                min="1"
+                step="1"
+                id="candidate-lookup-input"
+                class="input"
+                placeholder="Or load candidate ID..."
+                aria-label="Existing candidate ID"
+              />
+              <button class="btn btn-sm" id="candidate-lookup-btn" type="submit">Load</button>
+            </form>
+          </div>
+
+          <div class="panel-box" id="overview-profile-box">
+            <div class="panel-box-header">
+              <span class="panel-box-title">Active candidate summary</span>
+              <button class="btn btn-sm btn-ghost hidden" id="overview-view-profile" type="button">View profile</button>
+            </div>
+            <div id="overview-profile-summary">
+              <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+                Upload a resume to inspect extracted skills, projects, and education.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-box-header">
+              <span class="panel-box-title">Index status</span>
+              <button class="btn btn-sm btn-ghost" id="refresh-health-btn" type="button">Refresh</button>
+            </div>
+            <div class="telemetry-grid" id="telemetry-grid">
+              <div class="telemetry-cell">
+                <div class="telemetry-val" id="stat-jobs">0</div>
+                <div class="telemetry-label">Active jobs indexed</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-val" id="stat-embeddings">0</div>
+                <div class="telemetry-label">Job embeddings</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-val" id="stat-fts">Checking</div>
+                <div class="telemetry-label">SQLite FTS5 index</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="telemetry-val" id="stat-candidates">0</div>
+                <div class="telemetry-label">Stored candidates</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. DISCOVER JOBS
+         ================================================================ -->
+    <section id="view-discover" class="view-panel" aria-labelledby="discover-heading">
+      <div class="section-bar" style="margin-bottom: var(--space-4);">
+        <div>
+          <div class="section-kicker">Discover jobs</div>
+          <h2 class="heading-lg" id="discover-heading">Ranked matches and hybrid search</h2>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <button class="btn btn-sm" id="toggle-weights-btn" type="button">Ranking weights</button>
+          <button class="btn btn-sm" id="reload-discover-btn" type="button">Reload results</button>
+        </div>
+      </div>
+
+      <form class="discover-toolbar" id="discover-form">
+        <div class="search-row">
+          <input
+            type="text"
+            id="search-query-input"
+            class="input"
+            placeholder="Search roles, skills, or keywords (leave empty for profile recommendations)..."
+            aria-label="Job search query"
+          />
+          <select id="search-mode-select" class="select" style="width: auto; min-width: 210px;" aria-label="Retrieval mode">
+            <option value="recommendations">For your profile (Ranked)</option>
+            <option value="hybrid">Hybrid search (Gemini + FTS5)</option>
+            <option value="semantic">Semantic search (Gemini)</option>
+            <option value="keyword">Keyword search (FTS5)</option>
+          </select>
+          <button class="btn btn-primary" type="submit" id="discover-submit-btn">Search</button>
+        </div>
+
+        <div class="filters-row">
+          <div>
+            <label class="field-label" for="filter-location">Location</label>
+            <input type="text" id="filter-location" class="input" placeholder="e.g. Remote, London, US" />
+          </div>
+          <div>
+            <label class="field-label" for="filter-work-mode">Work mode</label>
+            <select id="filter-work-mode" class="select">
+              <option value="">All work modes</option>
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">On-site</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="filter-exp">Experience level</label>
+            <select id="filter-exp" class="select">
+              <option value="">All levels</option>
+              <option value="intern">Intern</option>
+              <option value="entry">Entry</option>
+              <option value="mid">Mid</option>
+              <option value="senior">Senior</option>
+              <option value="lead">Lead</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="filter-limit">Result limit</label>
+            <select id="filter-limit" class="select">
+              <option value="10" selected>Top 10</option>
+              <option value="20">Top 20</option>
+              <option value="30">Top 30</option>
+            </select>
+          </div>
+          <div>
+            <button class="btn btn-sm" id="clear-filters-btn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div id="weights-drawer" class="weights-drawer hidden">
+          <div class="weight-item">
+            <label for="w-skill"><span>Skill match</span><span class="num" id="w-skill-val">40%</span></label>
+            <input type="range" id="w-skill" min="0" max="100" value="40" />
+          </div>
+          <div class="weight-item">
+            <label for="w-sem"><span>Semantic fit</span><span class="num" id="w-sem-val">20%</span></label>
+            <input type="range" id="w-sem" min="0" max="100" value="20" />
+          </div>
+          <div class="weight-item">
+            <label for="w-exp"><span>Experience</span><span class="num" id="w-exp-val">15%</span></label>
+            <input type="range" id="w-exp" min="0" max="100" value="15" />
+          </div>
+          <div class="weight-item">
+            <label for="w-loc"><span>Location</span><span class="num" id="w-loc-val">10%</span></label>
+            <input type="range" id="w-loc" min="0" max="100" value="10" />
+          </div>
+          <div class="weight-item">
+            <label for="w-role"><span>Role fit</span><span class="num" id="w-role-val">15%</span></label>
+            <input type="range" id="w-role" min="0" max="100" value="15" />
+          </div>
+        </div>
+      </form>
+
+      <div id="discover-activity" class="activity-inline hidden" aria-live="polite"></div>
+      <div id="discover-meta-bar" class="meta-bar"></div>
+
+      <div class="discover-split">
+        <div id="jobs-list-container" class="jobs-stream">
+          <div class="empty-state" style="border: none;">
+            <h3>Ready to explore jobs</h3>
+            <p>Upload a resume to load personalised recommendations, or enter keywords above to run a search.</p>
+          </div>
+        </div>
+
+        <aside id="job-detail-panel" class="detail-panel" aria-live="polite">
+          <button class="btn btn-sm detail-mobile-close" id="detail-mobile-close" type="button">Back to list</button>
+          <div id="job-detail-content" class="detail-empty">
+            <div class="section-kicker">Job details</div>
+            <h3 class="heading-lg" style="margin-bottom: 0.5rem;">Select a role to inspect</h3>
+            <p style="font-size: 0.88rem; margin: 0;">
+              View the full job description, weighted score breakdown, resume evidence, and application link.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. MY PROFILE
+         ================================================================ -->
+    <section id="view-profile" class="view-panel" aria-labelledby="profile-heading">
+      <div class="profile-header-band">
+        <div>
+          <div class="section-kicker">Candidate profile</div>
+          <h2 class="heading-xl" style="font-size: 1.85rem; margin-bottom: 0.25rem;" id="profile-heading">
+            No resume uploaded
+          </h2>
+          <p id="profile-subline" style="margin: 0; font-size: 0.89rem; color: var(--ink-secondary);">
+            Upload a PDF or DOCX resume to inspect extracted skills, experience, projects, and preferences.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+          <input type="file" id="profile-file-input" class="sr-only" accept=".pdf,.docx" />
+          <button class="btn btn-primary" id="profile-upload-btn" type="button">Upload different resume</button>
+          <button class="btn" id="profile-refresh-btn" type="button">Refresh profile</button>
+        </div>
+      </div>
+
+      <div id="profile-activity" class="activity-inline hidden" aria-live="polite"></div>
+
+      <div id="profile-dossier-container">
+        <div class="empty-state">
+          <h3>Resume extraction summary</h3>
+          <p>
+            Once a resume is uploaded, this view displays your parsed education, core skills, frameworks,
+            internships and experience, projects, and saved preferences.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. AI CAREER ASSISTANT
+         ================================================================ -->
+    <section id="view-assistant" class="view-panel" aria-labelledby="assistant-heading">
+      <div class="assistant-grid">
+        <aside class="assistant-sidebar">
+          <div class="section-kicker">Career assistant</div>
+          <h2 class="heading-lg" id="assistant-heading" style="margin-bottom: 0.5rem;">Ask about roles and fit</h2>
+          <p style="font-size: 0.85rem; color: var(--ink-secondary); margin: 0 0 var(--space-4);">
+            Connected to the backend tool-calling agent (<code class="code-ref">get_candidate_profile</code>,
+            <code class="code-ref">search_jobs</code>, <code class="code-ref">get_job_details</code>,
+            <code class="code-ref">compare_jobs</code>) and persistent user preferences.
+          </p>
+
+          <div class="section-bar" style="margin-bottom: var(--space-3);">
+            <span class="section-bar-label">Suggested questions</span>
+          </div>
+          <div id="quick-prompts">
+            <button class="prompt-btn" data-prompt="Inspect my candidate profile and summarize my strongest skills and experience level." type="button">
+              Summarize my extracted profile and strengths
+            </button>
+            <button class="prompt-btn" data-prompt="Search for AI or Python internship jobs that fit my background." type="button">
+              Search for AI or Python internships
+            </button>
+            <button class="prompt-btn" data-prompt="Compare the first two jobs from our results and highlight missing skills." type="button">
+              Compare the first two jobs
+            </button>
+            <button class="prompt-btn" data-prompt="I prefer remote or Bengaluru AI and backend roles. Search for matching opportunities." type="button">
+              Set location and role preferences and search
+            </button>
+          </div>
+
+          <div style="margin-top: var(--space-5);">
+            <div class="section-bar" style="margin-bottom: var(--space-3);">
+              <span class="section-bar-label">Referenced jobs</span>
+            </div>
+            <div id="assistant-ref-jobs" style="font-size: 0.83rem; color: var(--ink-muted);">
+              Jobs returned by the assistant will appear here for quick inspection.
+            </div>
+          </div>
+
+          <p style="margin-top: var(--space-5); font-size: 0.78rem; color: var(--ink-muted); line-height: 1.48;">
+            Note: Messages and preferences are saved in SQLite per <code class="code-ref">session_id</code>.
+            This thread displays the current browser session because the backend does not expose a separate history read endpoint.
+          </p>
+        </aside>
+
+        <div class="chat-workspace">
+          <div class="chat-header">
+            <div class="chat-header-info">
+              <strong style="font-size: 0.9rem;">Session</strong>
+              <code class="code-ref" id="chat-session-label"></code>
+              <span id="chat-candidate-badge" class="chat-candidate-tag"></span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.65rem;">
+              <span id="chat-status-text" class="status-pill-text"></span>
+              <button class="btn btn-sm" id="chat-new-session-btn" type="button">New session</button>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg assistant">
+              <div class="msg-role">Career Assistant</div>
+              <div class="msg-content">
+                Upload a resume first (or load an existing candidate ID in Overview), then ask me to search roles,
+                inspect your profile, compare two jobs, or explain missing skills.
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-composer" id="chat-form">
+            <textarea
+              id="chat-input"
+              rows="2"
+              placeholder="Ask about matching roles, compare two jobs, or share your preferences..."
+              aria-label="Message Career Assistant"
+            ></textarea>
+            <button class="btn btn-primary" type="submit" id="chat-send-btn">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

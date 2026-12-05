@@ -1,0 +1,163 @@
+{
+  "resumes": [
+    {
+      "id": "res_sde_intern",
+      "text": "Rohan Kulkarni\nrohan.kulkarni@example.edu\nObjective: Seeking a Summer Software Engineering Intern role (Remote or Bengaluru).\nEducation:\nB.Tech in Computer Science and Engineering, IIIT Hyderabad, Expected 2027, GPA: 9.1/10\nExperience:\nSoftware Engineering Intern, PayPulse Tech (May 2026 - Jul 2026)\n- Built REST APIs using Python, FastAPI, and SQLite with pytest integration tests.\n- Containerized backend services using Docker and GitHub Actions.\nProjects:\nSemantic Job Search Engine | Python, FastAPI, NumPy, SQLite\n- Implemented hybrid keyword and cosine similarity retrieval.\nSkills:\nLanguages: Python, SQL, C++, JavaScript\nFrameworks & Tools: FastAPI, SQLite, Docker, Git, GitHub Actions, Pytest, NumPy",
+      "expected": {
+        "experience_level": "intern",
+        "skills": ["Python", "SQL", "C++", "JavaScript"],
+        "frameworks_tools": ["FastAPI", "SQLite", "Docker", "Git", "GitHub Actions", "Pytest", "NumPy"],
+        "education_institutions": ["IIIT Hyderabad"],
+        "preferred_locations": ["Remote", "Bengaluru"],
+        "forbidden_hallucinations": ["Kubernetes", "AWS", "React", "Stanford"]
+      }
+    },
+    {
+      "id": "res_entry_backend",
+      "text": "Elena Vance\nelena.vance@example.com\nSummary: Backend Engineer with 1.5 years of production experience building distributed APIs.\nEducation:\nB.S. in Computer Science, University of Washington, 2025\nExperience:\nJunior Software Engineer, FinStream Corp (Jul 2025 - Present)\n- Developed Go and Python microservices deployed on AWS with PostgreSQL and Redis.\n- Maintained CI/CD pipelines using Docker and Terraform.\nCertifications:\nAWS Certified Developer - Associate\nSkills: Go, Python, SQL, PostgreSQL, Redis, Docker, Terraform, AWS, gRPC",
+      "expected": {
+        "experience_level": "entry",
+        "skills": ["Go", "Python", "SQL"],
+        "frameworks_tools": ["PostgreSQL", "Redis", "Docker", "Terraform", "AWS", "gRPC"],
+        "education_institutions": ["University of Washington"],
+        "preferred_locations": [],
+        "forbidden_hallucinations": ["Kubernetes", "PyTorch", "MIT", "London"]
+      }
+    },
+    {
+      "id": "res_ml_intern",
+      "text": "Maya Lin\nmaya.lin@example.org\nEducation:\nM.S. in Data Science, Carnegie Mellon University, Expected May 2027\nProjects:\nClinical QA RAG Assistant | Python, PyTorch, Hugging Face, LangChain, FastAPI\n- Built retrieval-augmented generation pipeline evaluating Recall@5 and groundedness.\nImage Defect Classifier | Python, PyTorch, Scikit-learn, Pandas, NumPy\nSkills:\nPython, SQL, PyTorch, Scikit-learn, Pandas, NumPy, Hugging Face, LangChain, FastAPI, Git",
+      "expected": {
+        "experience_level": "intern",
+        "skills": ["Python", "SQL"],
+        "frameworks_tools": ["PyTorch", "Scikit-learn", "Pandas", "NumPy", "Hugging Face", "LangChain", "FastAPI", "Git"],
+        "education_institutions": ["Carnegie Mellon University"],
+        "preferred_locations": [],
+        "forbidden_hallucinations": ["TensorFlow", "Kubernetes", "Google", "Java"]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "key": "job_py_fastapi_intern",
+      "title": "Backend Software Engineer Intern (Python / FastAPI)",
+      "company": "FinNova",
+      "location": "Remote - Worldwide",
+      "work_mode": "remote",
+      "experience_level": "intern",
+      "description": "Join FinNova as a Backend Software Engineer Intern. Build REST APIs in Python and FastAPI backed by SQLite and PostgreSQL, write pytest suites, and ship with Docker and Git."
+    },
+    {
+      "key": "job_ml_rag_intern",
+      "title": "Applied AI & RAG Engineering Intern",
+      "company": "VectorMind",
+      "location": "San Francisco, CA",
+      "work_mode": "hybrid",
+      "experience_level": "intern",
+      "description": "Work on Retrieval-Augmented Generation (RAG), LLM evaluation, vector embeddings, PyTorch, Python, and FastAPI."
+    },
+    {
+      "key": "job_go_backend_entry",
+      "title": "Junior Backend Engineer (Go / Microservices)",
+      "company": "ScalePay",
+      "location": "New York, NY",
+      "work_mode": "hybrid",
+      "experience_level": "entry",
+      "description": "Build high-throughput payment microservices in Go, PostgreSQL, Redis, gRPC, Docker, and AWS."
+    },
+    {
+      "key": "job_react_frontend_intern",
+      "title": "Frontend Engineering Intern (React / TypeScript)",
+      "company": "PixelCraft",
+      "location": "Remote - US",
+      "work_mode": "remote",
+      "experience_level": "intern",
+      "description": "Develop interactive web dashboards using React, Next.js, TypeScript, HTML, CSS, and Tailwind CSS."
+    },
+    {
+      "key": "job_senior_k8s_sre",
+      "title": "Senior Site Reliability Engineer",
+      "company": "InfraGrid",
+      "location": "London, UK",
+      "work_mode": "onsite",
+      "experience_level": "senior",
+      "description": "6+ years experience managing Kubernetes, Terraform, Ansible, AWS, Prometheus, and Linux infrastructure at scale."
+    },
+    {
+      "key": "job_data_eng_mid",
+      "title": "Data Engineer (Spark / Airflow / SQL)",
+      "company": "MetricFlow",
+      "location": "Remote - Europe",
+      "work_mode": "remote",
+      "experience_level": "mid",
+      "description": "Design ETL pipelines using Python, SQL, Spark, Airflow, dbt, and Snowflake."
+    },
+    {
+      "key": "job_cpp_systems",
+      "title": "C++ Quantitative Systems Engineer",
+      "company": "ApexQuant",
+      "location": "Chicago, IL",
+      "work_mode": "onsite",
+      "experience_level": "senior",
+      "description": "Ultra-low latency trading engine development in modern C++, Linux kernel tuning, and network programming."
+    },
+    {
+      "key": "job_ml_scientist_entry",
+      "title": "Junior Machine Learning Engineer",
+      "company": "DeepVision",
+      "location": "Boston, MA",
+      "work_mode": "hybrid",
+      "experience_level": "entry",
+      "description": "Train and deploy computer vision and NLP models using Python, PyTorch, Scikit-learn, Pandas, NumPy, and Docker."
+    },
+    {
+      "key": "job_fullstack_py_react",
+      "title": "Full Stack Software Engineer Intern",
+      "company": "LaunchPad",
+      "location": "Bengaluru, India",
+      "work_mode": "hybrid",
+      "experience_level": "intern",
+      "description": "Build full-stack web apps with Python, FastAPI, React, TypeScript, and PostgreSQL."
+    },
+    {
+      "key": "job_mobile_ios",
+      "title": "iOS Mobile Engineer",
+      "company": "AppWave",
+      "location": "Austin, TX",
+      "work_mode": "onsite",
+      "experience_level": "mid",
+      "description": "Build native iOS consumer experiences using Swift, SwiftUI, Xcode, and REST APIs."
+    }
+  ],
+  "retrieval_queries": [
+    {
+      "query": "Python FastAPI backend internship REST API SQLite",
+      "relevance": {
+        "job_py_fastapi_intern": 2,
+        "job_fullstack_py_react": 2,
+        "job_ml_rag_intern": 1
+      }
+    },
+    {
+      "query": "Machine learning RAG LLM PyTorch NLP",
+      "relevance": {
+        "job_ml_rag_intern": 2,
+        "job_ml_scientist_entry": 2
+      }
+    },
+    {
+      "query": "Go microservices PostgreSQL Redis AWS",
+      "relevance": {
+        "job_go_backend_entry": 2,
+        "job_data_eng_mid": 0
+      }
+    },
+    {
+      "query": "React TypeScript frontend web dashboard",
+      "relevance": {
+        "job_react_frontend_intern": 2,
+        "job_fullstack_py_react": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite database & runtime files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+data/
+logs/
+*.log
+
+# Local resume files & personal uploads
+*.pdf
+*.docx
+resumes/
+uploads/
+
+# OS / IDE files
+.DS_Store
+.vscode/
+.idea/
